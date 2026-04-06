@@ -15,7 +15,7 @@ COPY src src
 RUN ./gradlew clean bootJar --no-daemon
 
 # 2️⃣ Runtime Stage
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 
 # Copy the built JAR from the previous stage
