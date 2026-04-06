@@ -63,3 +63,23 @@ Tip: If Render gives an internal database URL, use that value directly for `SPRI
 
 - App port is configured as `server.port=${PORT:8080}` for Render compatibility.
 - Do not store real DB credentials in source files.
+
+## Frontend Production Backend URL
+
+After deploy, Render gives a public URL like:
+
+`https://coolie-backend.onrender.com`
+
+Use this as the backend base URL in frontend environment variables.
+
+Examples:
+
+- React (Vite): `VITE_API_BASE_URL=https://coolie-backend.onrender.com`
+- Next.js: `NEXT_PUBLIC_API_BASE_URL=https://coolie-backend.onrender.com`
+
+Then call endpoints like:
+
+- `https://coolie-backend.onrender.com/api/coolies`
+- `https://coolie-backend.onrender.com/attendance`
+- `https://coolie-backend.onrender.com/payroll`
+- `https://coolie-backend.onrender.com/reports/attendance`

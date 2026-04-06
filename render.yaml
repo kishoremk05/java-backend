@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: coolie-backend
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: coolie-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: coolie-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: coolie-db
+          property: password
+
+databases:
+  - name: coolie-db
+    plan: free
